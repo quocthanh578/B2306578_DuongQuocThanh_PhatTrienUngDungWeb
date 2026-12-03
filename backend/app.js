@@ -3,6 +3,9 @@ const cors = require("cors");
 
 const ApiError = require("./app/api-error");
 const theLoaiRouter = require("./app/routes/theloai.route");
+const tacGiaRouter = require("./app/routes/tacgia.route");
+const nhaXuatBanRouter = require("./app/routes/nhaxuatban.route");
+const sachRouter = require("./app/routes/sach.route");
 
 const app = express();
 
@@ -14,6 +17,9 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/theloai", theLoaiRouter);
+app.use("/api/tacgia", tacGiaRouter);
+app.use("/api/nhaxuatban", nhaXuatBanRouter);
+app.use("/api/sach", sachRouter);
 
 // 404: chạy khi không route nào ở trên khớp
 app.use((req, res, next) => {
