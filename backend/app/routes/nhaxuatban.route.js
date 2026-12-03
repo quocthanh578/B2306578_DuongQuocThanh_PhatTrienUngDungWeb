@@ -1,13 +1,13 @@
 const express = require("express");
 const nhaXuatBan = require("../controllers/nhaxuatban.controller");
+const { verifyToken, requireStaff } = require("../middlewares/auth.middleware");
 
 const router = express.Router();
 
-router.route("/").get(nhaXuatBan.findAll).post(nhaXuatBan.create);
-router
-  .route("/:id")
-  .get(nhaXuatBan.findOne)
-  .put(nhaXuatBan.update)
-  .delete(nhaXuatBan.delete);
+router.get("/", nhaXuatBan.findAll);
+router.get("/:id", nhaXuatBan.findOne);
+router.post("/", verifyToken, requireStaff, nhaXuatBan.create);
+router.put("/:id", verifyToken, requireStaff, nhaXuatBan.update);
+router.delete("/:id", verifyToken, requireStaff, nhaXuatBan.delete);
 
 module.exports = router;

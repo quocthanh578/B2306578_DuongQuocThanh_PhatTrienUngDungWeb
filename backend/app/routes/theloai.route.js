@@ -1,13 +1,13 @@
 const express = require("express");
 const theLoai = require("../controllers/theloai.controller");
+const { verifyToken, requireStaff } = require("../middlewares/auth.middleware");
 
 const router = express.Router();
 
-router.route("/").get(theLoai.findAll).post(theLoai.create);
-router
-  .route("/:id")
-  .get(theLoai.findOne)
-  .put(theLoai.update)
-  .delete(theLoai.delete);
+router.get("/", theLoai.findAll);
+router.get("/:id", theLoai.findOne);
+router.post("/", verifyToken, requireStaff, theLoai.create);
+router.put("/:id", verifyToken, requireStaff, theLoai.update);
+router.delete("/:id", verifyToken, requireStaff, theLoai.delete);
 
 module.exports = router;
