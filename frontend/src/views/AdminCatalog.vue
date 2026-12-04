@@ -23,7 +23,6 @@ const CONFIG = {
     endpoint: "/tacgia",
     columns: [
       { title: "Họ tên", key: "tenTacGia" },
-      { title: "Quốc tịch", key: "quocTich" },
       { title: "Tiểu sử", key: "tieuSu" },
     ],
     fields: [

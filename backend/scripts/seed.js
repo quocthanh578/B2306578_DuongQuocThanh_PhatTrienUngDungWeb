@@ -165,7 +165,7 @@ async function seed() {
     },
     // đã trả, trễ 4 ngày -> phạt 20.000
     {
-      maDocGia: docGia[1],
+      maDocGia: docGia[0],
       maSach: sach[2],
       msnv: nhanVien[1],
       ngayMuon: ngayCach(20),
@@ -186,7 +186,7 @@ async function seed() {
       ngayTao: new Date(),
     },
     {
-      maDocGia: docGia[1],
+      maDocGia: docGia[0],
       maSach: sach[1],
       noiDung: "Hơi khó hiểu với người mới nhưng đáng đọc.",
       tiLe: 4,

@@ -69,7 +69,7 @@ export default {
           (!this.theLoai || b.theLoai?._id === this.theLoai) &&
           (!q ||
             b.tenSach.toLowerCase().includes(q) ||
-            (b.tacGia?.hoTen || "").toLowerCase().includes(q)),
+            (b.tacGia?.tenTacGia || "").toLowerCase().includes(q)),
       );
     },
     pageCount() {

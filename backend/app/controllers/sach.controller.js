@@ -6,7 +6,7 @@ const { toObjectId } = require("../utils/helper.util");
 
 function validateSach(body = {}, isCreate) {
   if (isCreate && !body.tenSach) return "Tên sách không được để trống";
-  for (const field of ["maTacGia", "maTheLoai", "maNXB"]) {
+  for (const field of ["maTacGia", "maTheLoai", "maNhaXuatBan"]) {
     if (isCreate && !body[field])
       return "Phải chọn tác giả, thể loại và nhà xuất bản";
     if (body[field] && !toObjectId(body[field]))

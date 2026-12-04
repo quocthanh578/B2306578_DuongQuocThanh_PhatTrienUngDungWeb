@@ -7,7 +7,7 @@ const {
 class NhaXuatBanService {
   constructor(client) {
     this.NhaXuatBan = client.db().collection("nhaxuatban");
-    this.maNhaXuatBan = client.db().collection("manhaxuatban");
+    this.Sach = client.db().collection("sach");
   }
 
   extractNhaXuatBanData(payload) {
@@ -52,7 +52,7 @@ class NhaXuatBanService {
   async delete(id) {
     const _id = toObjectId(id);
     if (!_id) return null;
-    if ((await this.maNhaXuatBan.countDocuments({ maNhaXuatBan: _id })) > 0) {
+    if ((await this.Sach.countDocuments({ maNhaXuatBan: _id })) > 0) {
       return { inUse: true };
     }
     const result = await this.NhaXuatBan.deleteOne({ _id });

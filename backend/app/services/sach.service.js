@@ -68,7 +68,7 @@ class SachService {
     if (keyword) {
       const regex = new RegExp(escapeRegex(keyword), "i");
       pipeline.push({
-        $match: { $or: [{ tenSach: regex }, { "tacGia.hoTen": regex }] },
+        $match: { $or: [{ tenSach: regex }, { "tacGia.tenTacGia": regex }] },
       });
     }
     pipeline.push({ $sort: { ngayTao: -1 } });

@@ -7,7 +7,7 @@ const {
 class TacGiaService {
   constructor(client) {
     this.TacGia = client.db().collection("tacgia");
-    this.maTacGia = client.db().collection("maTacGia");
+    this.Sach = client.db().collection("sach");
   }
 
   extractTacGiaData(payload) {
@@ -50,7 +50,7 @@ class TacGiaService {
   async delete(id) {
     const _id = toObjectId(id);
     if (!_id) return null;
-    if ((await this.maTacGia.countDocuments({ maTacGia: _id })) > 0) {
+    if ((await this.Sach.countDocuments({ maTacGia: _id })) > 0) {
       return { inUse: true };
     }
     const result = await this.TacGia.deleteOne({ _id });

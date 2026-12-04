@@ -112,3 +112,5 @@ class DanhGiaService {
     return { deleted: true };
   }
 }
+
+module.exports = DanhGiaService;

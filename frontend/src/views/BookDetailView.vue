@@ -32,11 +32,11 @@
             >
           </div>
           <p>
-            Tác giả: <strong>{{ book.tacGia?.hoTen }}</strong>
+            Tác giả: <strong>{{ book.tacGia?.tenTacGia }}</strong>
           </p>
           <p>Thể loại: {{ book.theLoai?.tenTheLoai }}</p>
           <p>
-            Nhà xuất bản: {{ book.nxb?.tenNXB }} — Năm {{ book.namXuatBan }}
+            Nhà xuất bản: {{ book.nhaxuatban?.tenNhaXuatBan }} — Năm {{ book.namXuatBan }}
           </p>
           <p>
             Còn lại: <strong>{{ book.soQuyen }}</strong> quyển
