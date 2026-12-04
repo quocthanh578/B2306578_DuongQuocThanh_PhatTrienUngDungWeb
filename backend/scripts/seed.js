@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const bcrypt = require("bcryptjs");
 const config = require("../app/config");
 const MongoDB = require("../app/utils/mongodb.util");
@@ -27,28 +29,24 @@ async function seed() {
   const theLoai = (
     await db.collection("theloai").insertMany([
       { tenTheLoai: "Văn học", moTa: "Tiểu thuyết, truyện ngắn, thơ" },
-      {
-        tenTheLoai: "Công nghệ thông tin",
-        moTa: "Lập trình, AI, cơ sở dữ liệu",
-      },
+      { tenTheLoai: "Công nghệ thông tin", moTa: "Lập trình, AI, cơ sở dữ liệu" },
       { tenTheLoai: "Kỹ năng sống", moTa: "Phát triển bản thân" },
+      { tenTheLoai: "Khoa học - Lịch sử", moTa: "Kiến thức nền tảng, lịch sử loài người" },
     ])
   ).insertedIds;
 
   const tacGia = (
     await db.collection("tacgia").insertMany([
-      {
-        tenTacGia: "Nguyễn Nhật Ánh",
-        tieuSu: "Nhà văn viết cho tuổi học trò",
-      },
-      {
-        tenTacGia: "Robert C. Martin",
-        tieuSu: "Tác giả Clean Code",
-      },
-      {
-        tenTacGia: "Dale Carnegie",
-        tieuSu: "Tác giả Đắc Nhân Tâm",
-      },
+      { tenTacGia: "Nguyễn Nhật Ánh", tieuSu: "Nhà văn viết cho tuổi học trò" },
+      { tenTacGia: "Robert C. Martin", tieuSu: "Tác giả Clean Code" },
+      { tenTacGia: "Dale Carnegie", tieuSu: "Tác giả Đắc Nhân Tâm" },
+      { tenTacGia: "Tô Hoài", tieuSu: "Tác giả Dế Mèn phiêu lưu ký" },
+      { tenTacGia: "Paulo Coelho", tieuSu: "Tác giả Nhà giả kim" },
+      { tenTacGia: "Yuval Noah Harari", tieuSu: "Tác giả Sapiens" },
+      { tenTacGia: "Eric Matthes", tieuSu: "Tác giả Python Crash Course" },
+      { tenTacGia: "Aurélien Géron", tieuSu: "Tác giả Hands-On Machine Learning" },
+      { tenTacGia: "James Clear", tieuSu: "Tác giả Atomic Habits" },
+      { tenTacGia: "Rosie Nguyễn", tieuSu: "Tác giả Tuổi trẻ đáng giá bao nhiêu" },
     ])
   ).insertedIds;
 
@@ -56,45 +54,51 @@ async function seed() {
     await db.collection("nhaxuatban").insertMany([
       { tenNhaXuatBan: "NXB Trẻ", diaChi: "TP. Hồ Chí Minh" },
       { tenNhaXuatBan: "NXB Kim Đồng", diaChi: "Hà Nội" },
+      { tenNhaXuatBan: "NXB Thế Giới", diaChi: "Hà Nội" },
+      { tenNhaXuatBan: "NXB Hội Nhà Văn", diaChi: "Hà Nội" },
+      { tenNhaXuatBan: "Prentice Hall", diaChi: "Hoa Kỳ" },
+      { tenNhaXuatBan: "O'Reilly Media", diaChi: "Hoa Kỳ" },
+      { tenNhaXuatBan: "No Starch Press", diaChi: "Hoa Kỳ" },
     ])
   ).insertedIds;
 
+  // Ảnh bìa: nếu có file frontend/public/covers/<slug>.jpg thì dùng, không có thì để trống
+  const coverDir = path.join(__dirname, "../../frontend/public/covers");
+  const bia = (slug) =>
+    fs.existsSync(path.join(coverDir, slug + ".jpg")) ? "/covers/" + slug + ".jpg" : "";
+
+  // ta/tl/nxb = số thứ tự trong mảng tacGia/theLoai/nhaxuatban ở trên (bắt đầu từ 0)
+  // GIỮ NGUYÊN 3 cuốn đầu: phiếu mượn và đánh giá mẫu bên dưới dùng sach[0..2]
+  // Năm xuất bản và số quyển là dữ liệu mẫu, sửa tuỳ ý
+  const dsSach = [
+    { slug: "mat-biec", tenSach: "Mắt biếc", ta: 0, tl: 0, nxb: 0, nam: 2019, sl: 5, moTa: "Câu chuyện tình học trò đầy day dứt." },
+    { slug: "clean-code", tenSach: "Clean Code", ta: 1, tl: 1, nxb: 4, nam: 2008, sl: 3, moTa: "Cách viết code sạch, dễ đọc, dễ bảo trì." },
+    { slug: "dac-nhan-tam", tenSach: "Đắc nhân tâm", ta: 2, tl: 2, nxb: 2, nam: 2015, sl: 4, moTa: "Nghệ thuật đối nhân xử thế." },
+    { slug: "toi-thay-hoa-vang", tenSach: "Tôi thấy hoa vàng trên cỏ xanh", ta: 0, tl: 0, nxb: 0, nam: 2010, sl: 6, moTa: "Tuổi thơ ở một miền quê qua đôi mắt trẻ con." },
+    { slug: "cho-toi-xin-mot-ve", tenSach: "Cho tôi xin một vé đi tuổi thơ", ta: 0, tl: 0, nxb: 0, nam: 2008, sl: 4, moTa: "Những ký ức tuổi thơ trong veo." },
+    { slug: "de-men", tenSach: "Dế Mèn phiêu lưu ký", ta: 3, tl: 0, nxb: 1, nam: 2018, sl: 5, moTa: "Cuộc phiêu lưu của chú dế mèn." },
+    { slug: "nha-gia-kim", tenSach: "Nhà giả kim", ta: 4, tl: 0, nxb: 3, nam: 2013, sl: 4, moTa: "Hành trình đi tìm kho báu và ý nghĩa cuộc sống." },
+    { slug: "sapiens", tenSach: "Sapiens: Lược sử loài người", ta: 5, tl: 3, nxb: 2, nam: 2017, sl: 3, moTa: "Lịch sử loài người từ thời nguyên thuỷ." },
+    { slug: "python-crash-course", tenSach: "Python Crash Course", ta: 6, tl: 1, nxb: 6, nam: 2019, sl: 4, moTa: "Học Python qua các dự án thực hành." },
+    { slug: "hands-on-ml", tenSach: "Hands-On Machine Learning", ta: 7, tl: 1, nxb: 5, nam: 2019, sl: 2, moTa: "Machine Learning với Scikit-Learn, Keras và TensorFlow." },
+    { slug: "atomic-habits", tenSach: "Atomic Habits", ta: 8, tl: 2, nxb: 2, nam: 2019, sl: 5, moTa: "Xây dựng thói quen tốt từ những thay đổi nhỏ." },
+    { slug: "tuoi-tre-dang-gia", tenSach: "Tuổi trẻ đáng giá bao nhiêu", ta: 9, tl: 2, nxb: 3, nam: 2016, sl: 6, moTa: "Chia sẻ về trải nghiệm và định hướng tuổi trẻ." },
+  ];
+
   const sach = (
-    await db.collection("sach").insertMany([
-      {
-        tenSach: "Mắt biếc",
-        moTa: "Câu chuyện tình học trò",
-        anhBia: "",
-        namXuatBan: 2019,
-        soQuyen: 5,
-        maTacGia: tacGia[0],
-        maTheLoai: theLoai[0],
-        maNhaXuatBan: nhaxuatban[0],
+    await db.collection("sach").insertMany(
+      dsSach.map((s) => ({
+        tenSach: s.tenSach,
+        moTa: s.moTa,
+        anhBia: bia(s.slug),
+        namXuatBan: s.nam,
+        soQuyen: s.sl,
+        maTacGia: tacGia[s.ta],
+        maTheLoai: theLoai[s.tl],
+        maNhaXuatBan: nhaxuatban[s.nxb],
         ngayTao: new Date(),
-      },
-      {
-        tenSach: "Công nghệ mới",
-        moTa: "Sự hiện đại của thế giới",
-        anhBia: "",
-        namXuatBan: 2008,
-        soQuyen: 3,
-        maTacGia: tacGia[1],
-        maTheLoai: theLoai[1],
-        maNhaXuatBan: nhaxuatban[1],
-        ngayTao: new Date(),
-      },
-      {
-        tenSach: "Đắc nhân tâm",
-        moTa: "Nghệ thuật đối nhân xử thế",
-        anhBia: "",
-        namXuatBan: 2015,
-        soQuyen: 4,
-        maTacGia: tacGia[2],
-        maTheLoai: theLoai[2],
-        maNhaXuatBan: nhaxuatban[0],
-        ngayTao: new Date(),
-      },
-    ])
+      })),
+    )
   ).insertedIds;
 
   const docGia = (
