@@ -9,7 +9,7 @@
       <v-icon icon="mdi-book-open-variant" size="64" color="primary" />
     </div>
     <v-card-title class="text-wrap">{{ book.tenSach }}</v-card-title>
-    <v-card-subtitle>{{ book.tacGia?.hoTen }}</v-card-subtitle>
+    <v-card-subtitle>{{ book.tacGia?.tenTacGia }}</v-card-subtitle>
     <v-card-text>
       <v-chip size="small" class="mr-1 mb-1">{{
         book.theLoai?.tenTheLoai
@@ -18,6 +18,9 @@
         {{ book.soQuyen > 0 ? "Còn " + book.soQuyen : "Hết sách" }}
       </v-chip>
     </v-card-text>
+    <v-card-actions>
+      <v-btn color="primary" variant="text">Chi tiết</v-btn>
+    </v-card-actions>
   </v-card>
 </template>
 

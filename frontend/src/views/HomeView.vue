@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-sheet color="primary" class="pa-10 text-center">
-      <h1 class="text-h4 mb-2">Chào mừng đến Thư viện CTU</h1>
+      <h1 class="text-h4 mb-2">Chào mừng đến Thư Viện Trực Tuyến</h1>
       <p class="mb-6">Tìm sách, đăng ký mượn trực tuyến, nhận sách tại quầy.</p>
       <v-text-field
         v-model="search"

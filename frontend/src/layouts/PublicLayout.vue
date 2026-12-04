@@ -2,7 +2,8 @@
   <v-app-bar color="primary" density="comfortable">
     <v-app-bar-title>
       <router-link to="/" class="text-white text-decoration-none">
-        <v-icon icon="mdi-book-open-page-variant" class="mr-1" />Thư viện CTU
+        <v-icon icon="mdi-book-open-page-variant" class="mr-1" />Thư Viện Trực
+        Tuyến
       </router-link>
     </v-app-bar-title>
     <v-btn to="/" variant="text">Trang chủ</v-btn>
@@ -38,7 +39,7 @@
   </v-main>
 
   <v-footer class="justify-center text-medium-emphasis">
-    © Thư viện CTU — Bài tập lớn CT449
+    © Thư Viện Trực Tuyến — Bài tập lớn CT449
   </v-footer>
 </template>
 
