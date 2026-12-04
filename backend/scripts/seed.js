@@ -100,17 +100,6 @@ async function seed() {
   const docGia = (
     await db.collection("docgia").insertMany([
       {
-        hoTen: "Nguyễn Văn A",
-        email: "docgiaA@gmail.com",
-        matKhau,
-        diaChi: "Cần Thơ",
-        soDienThoai: "0900000001",
-        ngaySinh: new Date("2004-01-01"),
-        vaiTro: "docgia",
-        trangThai: "Hoạt động",
-        ngayTao: new Date(),
-      },
-      {
         hoTen: "Dương Quốc Thanh",
         email: "thanh@gmail.com",
         matKhau,
@@ -206,7 +195,7 @@ async function seed() {
   ]);
 
   console.log(
-    "Seed xong. Tài khoản (mật khẩu 123456): thanh@gmail.com, docgiaA@gmail.com, admin@gmail.com, nhanvien@gmail.com",
+    "Seed xong. Tài khoản (mật khẩu 123456): thanh@gmail.com, admin@gmail.com, nhanvien@gmail.com",
   );
   await client.close();
 }
